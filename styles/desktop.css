@@ -1,0 +1,484 @@
+/* ================================================
+   LOFI LOVE OS - DESKTOP STYLES (Windows-like)
+   ================================================ */
+
+#desktopScreen {
+    background: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Wallpaper */
+.wallpaper-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.wallpaper-image,
+.wallpaper-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.wallpaper-image.active,
+.wallpaper-video.active {
+    opacity: 1;
+}
+
+/* ================================================
+   DESKTOP ICONS - Windows-style scattered layout
+   ================================================ */
+
+.desktop-icons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 48px;
+    padding: 20px;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.desktop-icon {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 95px;
+    padding: 8px 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    user-select: none;
+}
+
+.desktop-icon:hover {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.desktop-icon:active,
+.desktop-icon.selected {
+    background: rgba(255, 255, 255, 0.32);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.icon-image {
+    font-size: 40px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    transition: transform 0.15s ease;
+}
+
+.desktop-icon:hover .icon-image {
+    transform: scale(1.08);
+}
+
+.icon-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7), 0 0 2px rgba(0, 0, 0, 0.5);
+    word-wrap: break-word;
+    max-width: 85px;
+    line-height: 1.2;
+}
+
+/* ================================================
+   TASKBAR - Windows 11-like
+   ================================================ */
+
+.taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(30px) saturate(1.5);
+    -webkit-backdrop-filter: blur(30px) saturate(1.5);
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    z-index: 100;
+    box-shadow: 0 -1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.taskbar-left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+}
+
+.start-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, var(--lavender), var(--soft-purple));
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 4px rgba(139, 92, 246, 0.2);
+}
+
+.start-button:hover {
+    background: linear-gradient(135deg, #dbc4ff, #b5a0f0);
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
+}
+
+.start-icon {
+    font-size: 18px;
+}
+
+.start-text {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 13px;
+}
+
+.taskbar-apps {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    margin-left: 6px;
+}
+
+.taskbar-app {
+    padding: 6px 14px;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    position: relative;
+}
+
+.taskbar-app:hover {
+    background: rgba(233, 213, 255, 0.35);
+}
+
+.taskbar-app.active {
+    background: rgba(233, 213, 255, 0.45);
+}
+
+.taskbar-app.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 3px;
+    background: var(--text-secondary);
+    border-radius: 2px;
+}
+
+.taskbar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.taskbar-icon {
+    font-size: 16px;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.taskbar-icon:hover {
+    background: rgba(233, 213, 255, 0.3);
+}
+
+.taskbar-tray {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: default;
+    transition: background 0.15s ease;
+}
+
+.taskbar-tray:hover {
+    background: rgba(233, 213, 255, 0.25);
+}
+
+.taskbar-time {
+    font-family: var(--font-primary);
+    font-size: 12px;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+    line-height: 1.3;
+}
+
+.taskbar-date {
+    font-family: var(--font-primary);
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-align: right;
+}
+
+/* ================================================
+   START MENU - Windows 11-like
+   ================================================ */
+
+.start-menu {
+    position: absolute;
+    bottom: 58px;
+    left: 12px;
+    width: 380px;
+    max-height: 520px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(40px) saturate(1.5);
+    -webkit-backdrop-filter: blur(40px) saturate(1.5);
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255,255,255,0.5);
+    border: 1px solid rgba(233, 213, 255, 0.4);
+    overflow: hidden;
+    z-index: 101;
+    animation: startMenuOpen 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes startMenuOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.start-menu-header {
+    padding: 20px 20px 16px;
+    background: linear-gradient(135deg, rgba(233, 213, 255, 0.4), rgba(199, 210, 254, 0.3));
+    border-bottom: 1px solid rgba(233, 213, 255, 0.3);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.user-name {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 15px;
+}
+
+.start-menu-apps {
+    padding: 12px;
+    max-height: 360px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+.start-menu-app {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.start-menu-app:hover {
+    background: rgba(233, 213, 255, 0.3);
+}
+
+.start-menu-app-icon {
+    font-size: 22px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(233, 213, 255, 0.2);
+    flex-shrink: 0;
+}
+
+.start-menu-app-name {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.start-menu-footer {
+    padding: 12px;
+    border-top: 1px solid rgba(233, 213, 255, 0.3);
+}
+
+.btn-power {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-power:hover {
+    background: rgba(233, 213, 255, 0.25);
+    border-color: var(--text-secondary);
+}
+
+/* ================================================
+   MOBILE RESPONSIVE
+   ================================================ */
+
+@media (max-width: 768px) {
+    .desktop-icons {
+        padding: 12px;
+        bottom: 52px;
+    }
+
+    .desktop-icon {
+        width: 72px;
+        height: 80px;
+    }
+    
+    .icon-image {
+        font-size: 30px;
+    }
+    
+    .icon-label {
+        font-size: 10px;
+        max-width: 70px;
+    }
+    
+    .start-menu {
+        width: 92%;
+        left: 4%;
+        bottom: 58px;
+        max-height: 70vh;
+    }
+
+    .start-menu-apps {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .start-text {
+        display: none;
+    }
+    
+    .taskbar {
+        height: 52px;
+        padding: 0 8px;
+    }
+
+    .taskbar-apps {
+        display: none;
+    }
+
+    .start-button {
+        padding: 6px 10px;
+    }
+
+    .taskbar-time {
+        font-size: 11px;
+    }
+
+    .taskbar-date {
+        font-size: 10px;
+    }
+
+    .windows-container {
+        height: calc(100% - 52px);
+    }
+}
+
+@media (max-width: 480px) {
+    .desktop-icons {
+        padding: 8px;
+    }
+
+    .desktop-icon {
+        width: 65px;
+        height: 72px;
+    }
+
+    .icon-image {
+        font-size: 26px;
+    }
+
+    .icon-label {
+        font-size: 9px;
+        max-width: 62px;
+    }
+
+    .start-menu {
+        width: 96%;
+        left: 2%;
+    }
+
+    .start-menu-apps {
+        grid-template-columns: 1fr;
+    }
+
+    .start-menu-header {
+        padding: 14px;
+    }
+
+    .start-menu-app {
+        padding: 8px;
+    }
+
+    .start-menu-app-icon {
+        font-size: 18px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .start-menu-app-name {
+        font-size: 12px;
+    }
+}

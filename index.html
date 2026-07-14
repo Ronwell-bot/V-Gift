@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lofi Love OS</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&family=Patrick+Hand&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/desktop.css">
+    <link rel="stylesheet" href="styles/apps.css">
+</head>
+<body>
+    <!-- BOOT SCREEN -->
+    <div id="bootScreen" class="screen active">
+        <div class="terminal">
+            <div id="bootText"></div>
+            <div class="progress-bar" id="bootProgress" style="display: none;">
+                <div class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="system-name">Lofi Love OS</div>
+                <div class="system-time" id="loginTime"></div>
+            </div>
+
+            <!-- Account Selection -->
+            <div id="accountSelection" class="account-selection">
+                <div class="account-card" data-user="akirah">
+                    <div class="avatar">
+                        <img src="assets/images/0d43f056-7b3c-4dff-b659-a9a0ed0b3d37.jpg" alt="Akirah" onerror="this.onerror=null; this.src='https://via.placeholder.com/100/ffc0cb/ffffff?text=A'">
+                    </div>
+                    <div class="username">Akirah</div>
+                </div>
+                <div class="account-card" data-user="jewelle">
+                    <div class="avatar">
+                        <img src="assets/images/1a170a78-8a69-4684-a333-b10cf1089d35.jpg" alt="Jewelle" onerror="this.onerror=null; this.src='https://via.placeholder.com/100/e9d5ff/ffffff?text=J'">
+                    </div>
+                    <div class="username">Jewelle</div>
+                </div>
+                <div class="account-card" data-user="mybaby">
+                    <div class="avatar">
+                        <img src="assets/images/3359bb77-de2b-4b79-a516-67121f9e92e6.jpg" alt="My Baby" onerror="this.onerror=null; this.src='https://via.placeholder.com/100/fbbf24/ffffff?text=💕'">
+                    </div>
+                    <div class="username">My Baby</div>
+                </div>
+            </div>
+
+            <!-- Password Input -->
+            <div id="passwordPrompt" class="password-prompt" style="display: none;">
+                <div class="selected-user-info">
+                    <div class="avatar-small" id="selectedAvatar"></div>
+                    <div class="username-small" id="selectedUsername"></div>
+                </div>
+                <input type="password" id="passwordInput" class="password-input" placeholder="Enter Password">
+                <div class="error-message" id="errorMessage"></div>
+                <div class="login-buttons">
+                    <button class="btn-login" onclick="attemptLogin()">Login</button>
+                    <button class="btn-help" onclick="showValentineVerification()">Need Help?</button>
+                </div>
+                <button class="btn-back" onclick="backToAccounts()">← Back</button>
+            </div>
+
+            <!-- Valentine Verification -->
+            <div id="valentineVerification" class="valentine-verification" style="display: none;">
+                <div class="verification-header">💖 Valentine Verification Module</div>
+                <div class="verification-text">
+                    <p>System Hint:</p>
+                    <p class="hint-detail">Password protected by Emotional Verification Protocol.</p>
+                </div>
+                <div class="valentine-question">"Will you be my Valentine?"</div>
+                <div class="valentine-buttons">
+                    <button class="btn-yes pulse-heart" onclick="valentineYes()">YES 💕</button>
+                    <button class="btn-no" id="btnNo" onclick="valentineNo()">No 😢</button>
+                </div>
+                <div class="playful-message" id="playfulMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESKTOP ENVIRONMENT -->
+    <div id="desktopScreen" class="screen">
+        <!-- Wallpaper -->
+        <div class="wallpaper-container" id="wallpaperContainer">
+            <img class="wallpaper-image active" src="assets/images/wallpaper-1.jpg" alt="Wallpaper" onerror="this.src='https://via.placeholder.com/1920x1080/e9d5ff/ffffff?text=Lofi+Love+OS'">
+        </div>
+
+        <!-- Desktop Icons -->
+        <div class="desktop-icons" id="desktopIcons">
+            <!-- Icons will be generated by JS -->
+        </div>
+
+        <!-- App Windows Container -->
+        <div class="windows-container" id="windowsContainer">
+            <!-- Windows will be dynamically created here -->
+        </div>
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <div class="taskbar-left">
+                <div class="start-button" onclick="toggleStartMenu()">
+                    <span class="start-icon">💕</span>
+                    <span class="start-text">Start</span>
+                </div>
+                <div class="taskbar-apps" id="taskbarApps">
+                    <!-- Active apps will appear here -->
+                </div>
+            </div>
+            <div class="taskbar-right">
+                <div class="taskbar-icon" onclick="openApp('musicPlayer')" title="Music Player">
+                    🎵
+                </div>
+                <div class="taskbar-tray">
+                    <div class="taskbar-time" id="taskbarTime">12:00</div>
+                    <div class="taskbar-date" id="taskbarDate">2/14/2026</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div class="start-menu" id="startMenu" style="display: none;">
+            <div class="start-menu-header">
+                <div class="user-info">
+                    <div class="user-avatar-small"></div>
+                    <div class="user-name">My Baby</div>
+                </div>
+            </div>
+            <div class="start-menu-apps" id="startMenuApps">
+                <!-- Apps will be populated here -->
+            </div>
+            <div class="start-menu-footer">
+                <button class="btn-power" onclick="confirmLogout()">🔌 Shutdown</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config/data.js"></script>
+    <script src="js/boot.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/desktop.js"></script>
+    <script src="js/windows.js"></script>
+    <script src="js/apps.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="apps/photos.js"></script>
+    <script src="apps/music-player.js"></script>
+    <script src="apps/trips.js"></script>
+    <script src="apps/dates.js"></script>
+    <script src="apps/favorites.js"></script>
+    <script src="apps/destinations.js"></script>
+    <script src="apps/journal.js"></script>
+    <script src="apps/financial.js"></script>
+    <script src="apps/games.js"></script>
+    <script src="apps/system-update.js"></script>
+
+    <script>
+        // Initialize the OS
+        document.addEventListener('DOMContentLoaded', function() {
+            startBootSequence();
+        });
+    </script>
+</body>
+</html>
